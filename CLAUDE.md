@@ -13,7 +13,8 @@ Cette arborescence sera mise à jour au fur et à mesure de l'avancement du proj
 ```
 kommit-frontend/
 ├── .claude/
-│   └── rules/           # conventions du projet
+│   ├── rules/           # conventions du projet
+│   └── skills/          # skills du projet
 ├── .vscode/
 ├── src/
 │   ├── main.tsx         # point d'entrée : monte l'app dans le DOM
