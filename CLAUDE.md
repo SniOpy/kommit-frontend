@@ -1,0 +1,34 @@
+# kommit-frontend
+
+Frontend de Kommit, une application React + TypeScript construite avec Vite. Il parle au repo `kommit-backend`, qui est indépendant et a sa propre stack.
+
+Stack : React, TypeScript (v6), Tailwind (v4), shadcn/ui (avec Base UI), TanStack Query, Vite. Gestionnaire de paquets : pnpm. Zod, React Router, Vitest, React Testing Library et Playwright sont prévus dans la stack, mais ils ne seront installés qu'au moment où un ticket en aura besoin.
+
+Les conventions du projet (architecture, nommage, fichiers, UI, tests…) sont dans `.claude/rules/`.
+
+## Arborescence
+
+Cette arborescence sera mise à jour au fur et à mesure de l'avancement du projet.
+
+```
+kommit-frontend/
+├── .claude/
+│   └── rules/           # conventions du projet
+├── .vscode/
+├── src/
+│   ├── main.tsx         # point d'entrée : monte l'app dans le DOM
+│   ├── App.tsx          # assemblage de l'app : providers et routes
+│   ├── index.css        # styles globaux, Tailwind et thème shadcn
+│   └── lib/
+│       └── utils.ts     # helper cn() de shadcn
+├── .gitignore
+├── CLAUDE.md            # ce fichier
+├── components.json      # config de la CLI shadcn
+├── index.html
+├── package.json
+├── pnpm-lock.yaml
+├── tsconfig.json
+├── tsconfig.app.json
+├── tsconfig.node.json
+└── vite.config.ts
+```
