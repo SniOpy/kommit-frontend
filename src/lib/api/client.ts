@@ -1,6 +1,6 @@
 const apiUrl = import.meta.env.VITE_API_URL ?? 'http://localhost:3000'
 
-export class ApiError extends Error {
+export class HttpError extends Error {
   readonly status: number
 
   constructor(status: number) {
@@ -12,7 +12,7 @@ export class ApiError extends Error {
 export async function getJson<T>(path: string, acceptedStatuses: number[] = []): Promise<T> {
   const response = await fetch(`${apiUrl}${path}`)
   if (!response.ok && !acceptedStatuses.includes(response.status)) {
-    throw new ApiError(response.status)
+    throw new HttpError(response.status)
   }
   return response.json()
 }

@@ -1,5 +1,15 @@
 import { getJson } from '@/lib/api/client'
-import type { DbHealth, ProcessHealth } from '@/types/apiContract'
+
+// Routes techniques hors contrat d'API : leurs types restent côté front.
+type ProcessHealth = {
+  status: 'ok'
+  uptime: number
+  timestamp: string
+}
+
+type DbHealth =
+  | { status: 'ok'; latencyMs: number }
+  | { status: 'unreachable' }
 
 export const healthKeys = {
   server: ['health', 'server'] as const,
