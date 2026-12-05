@@ -20,8 +20,17 @@ kommit-frontend/
 │   ├── main.tsx         # point d'entrée : monte l'app dans le DOM
 │   ├── App.tsx          # assemblage de l'app : providers et routes
 │   ├── index.css        # styles globaux, Tailwind et thème shadcn
-│   └── lib/
-│       └── utils.ts     # helper cn() de shadcn
+│   ├── components/
+│   │   ├── ui/          # composants génériques (dont ceux générés par shadcn)
+│   │   └── pages/
+│   │       └── Home/    # écran de vérification de la connexion au backend
+│   ├── data/            # textes statiques des écrans
+│   ├── lib/
+│   │   ├── api/         # appels réseau vers le backend
+│   │   ├── queryClient.ts # client TanStack Query
+│   │   └── utils.ts     # helper cn() de shadcn
+│   └── types/
+│       └── apiContract.ts # contrat d'API partagé avec le backend
 ├── .gitignore
 ├── CLAUDE.md            # ce fichier
 ├── components.json      # config de la CLI shadcn
