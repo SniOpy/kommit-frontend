@@ -8,7 +8,7 @@ src/
 ├── App.tsx           # assemblage de l'app : providers et routes.
 ├── components/       # l'affichage. Deux sous-dossiers, pas un de plus.
 │   ├── ui/           # les composants génériques, réutilisés par 2+ écrans.
-│   └── pages/        # un dossier par écran, avec ses morceaux spécifiques.
+│   └── pages/        # un dossier <Écran>Page/ par écran, avec ses morceaux spécifiques.
 ├── logic/            # la logique métier. Ne connaît ni React, ni le DOM, ni le réseau.
 ├── lib/              # la couche infra : ce qui parle à l'extérieur.
 │   └── api/          # le seul endroit qui connaît le réseau.
@@ -25,7 +25,9 @@ src/
 
 **`components/ui/`** — tout ce qui est **générique et réutilisé par 2 écrans ou plus** : boutons, champs, cartes, logo, titres. C'est aussi là que la CLI shadcn dépose les composants qu'elle génère.
 
-**`components/pages/<Écran>/`** — la page **et tous ses morceaux spécifiques** groupés dans son dossier : son header, ses sections, ses cartes. Un composant reste ici tant qu'un seul écran l'utilise ; il ne remonte dans `ui/` que le jour où un 2ᵉ écran le réutilise.
+**`components/pages/<Écran>Page/`** — la page **et tous ses morceaux spécifiques** groupés dans son dossier : son header, ses sections, ses cartes. Un composant reste ici tant qu'un seul écran l'utilise ; il ne remonte dans `ui/` que le jour où un 2ᵉ écran le réutilise.
+
+**Un dossier de page porte le suffixe `Page`**, comme le composant de page qu'il contient : `pages/HomePage/HomePage.tsx`, `pages/SignupPage/SignupPage.tsx`. Jamais `pages/Home/` ni `pages/Signup/`.
 
 **Pas de 3ᵉ dossier sous `components/`.** Ni `layout/`, ni `shared/`, ni `common/`, ni `features/`. Un header ou un footer employé par un seul écran vit dans le dossier de cet écran. Et rien à la racine de `src/` : pas de `src/pages/` séparé.
 

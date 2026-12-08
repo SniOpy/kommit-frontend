@@ -63,7 +63,7 @@ Avant d'écrire le moindre code, lister :
 - Les composants à créer (un par pattern répété ou par section logique)
 - **Séparer le réutilisable du spécifique** — distinction **universelle** (quel que soit le framework ou le langage) : ce qui est générique / réutilisé par 2+ écrans (bouton, champ, carte, logo…) va dans un dossier **partagé** ; ce qui est propre à un écran reste groupé **par écran**. **Tout vit sous `src/components/`, avec exactement deux sous-dossiers, pas un de plus :**
   - **`components/ui/`** — tous les génériques réutilisables (boutons, champs, cartes, logo, icônes…).
-  - **`components/pages/<Écran>/`** — la page ET tous ses morceaux spécifiques (header, sections, footer…) groupés dans son dossier.
+  - **`components/pages/<Écran>Page/`** — la page ET tous ses morceaux spécifiques (header, sections, footer…) groupés dans son dossier.
   - Rien à la racine de `src/` (pas de `src/pages/` séparé) et pas de 3ᵉ dossier (`layout/`, `shared/`, `common/`, `features/`…) : un élément « layout » (header/footer) reste dans `components/pages/<Écran>/` tant qu'un seul écran l'utilise, et ne remonte dans `components/ui/` que le jour où un 2ᵉ écran le réutilise. Si le projet a **déjà** une convention différente, s'aligner dessus ; sinon, c'est `components/ui/` + `components/pages/`, point.
 - **Extraire tout composant réutilisable, systématiquement.** Dès qu'un élément est générique ou apparaît **2+ fois** (bouton, champ, icône-bouton, carte…), l'extraire en composant réutilisable (dans le dossier générique du projet, ex. `ui/`) paramétré par props/variants — jamais le dupliquer ni le laisser inline. Garde-fou inverse : un bloc utilisé **une seule fois** et non générique reste **local** à son écran (pas de sur-découpage).
 - **Découper les composants sur les frontières d'US / logique métier** : jamais deux US dans un même composant. Si la couture visuelle colle à la couture métier → un composant ; sinon isoler la logique dans un hook/module. (Les US viennent des tickets/spec, pas de la maquette.)
@@ -94,7 +94,7 @@ src/
 │   │       ├── SendIcon.tsx       # SVG inline, currentColor
 │   │       └── InfoIcon.tsx
 │   └── pages/
-│       └── DailyEntry/            # l'écran + TOUS ses morceaux spécifiques (dont header/footer)
+│       └── DailyEntryPage/        # l'écran + TOUS ses morceaux spécifiques (dont header/footer)
 │           ├── DailyEntryPage.tsx # assemble tout
 │           ├── Header.tsx         # logo + bouton déconnexion
 │           ├── Heatmap.tsx        # grille 7×53 pilotée par données
