@@ -7,6 +7,8 @@ export const signupContent = {
   submit: 'Créer un compte',
   footerText: 'Tu as déjà un compte ? ',
   footerLink: 'Connecte-toi.',
+  firstNameRequired: 'Le prénom est requis.',
+  emailInvalid: "L'email n'est pas valide.",
   passwordTooShort: 'Le mot de passe doit contenir au moins 8 caractères.',
 }
 
@@ -27,5 +29,5 @@ export const authContent = {
 
 export const arrivalToastContent = {
   afterSignup: (firstName: string) => `Bienvenue ${firstName}, ton compte est créé.`,
-  afterSignin: (firstName: string) => `Content de te revoir ${firstName}`,
+  afterSignin: (firstName: string) => `Content de te revoir, ${firstName}`,
 }
