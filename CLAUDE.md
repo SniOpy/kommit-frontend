@@ -28,6 +28,8 @@ kommit-frontend/
 │   │       ├── SignupPage/ # création de compte
 │   │       └── SigninPage/ # connexion
 │   ├── data/            # textes statiques des écrans
+│   ├── logic/
+│   │   └── auth/        # logique métier de l'authentification, testée en Vitest
 │   ├── lib/
 │   │   ├── api/         # appels réseau vers le backend
 │   │   ├── queryClient.ts # client TanStack Query

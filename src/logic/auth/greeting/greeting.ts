@@ -1,3 +1,4 @@
+import { homeContent } from '@/data/home'
 import type { SessionUser } from '@/types/apiContract'
 
 export type MemberTitle = {
@@ -5,6 +6,9 @@ export type MemberTitle = {
   highlight: string
 }
 
-export function composeMemberTitle(_user: SessionUser): MemberTitle {
-  return { start: '', highlight: '' }
+export function composeMemberTitle(user: SessionUser): MemberTitle {
+  return {
+    start: homeContent.member.titleStart,
+    highlight: homeContent.member.titleHighlight(user.name),
+  }
 }

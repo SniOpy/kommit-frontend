@@ -1,29 +1,56 @@
-import { Link } from 'react-router'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { LogOutIcon } from 'lucide-react'
+import { useEffect } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router'
+import { toast } from 'sonner'
 import { Button, buttonVariants } from '@/components/ui/button'
-import SiteFooter from '@/components/ui/SiteFooter'
 import Navbar from '@/components/ui/Navbar'
+import SiteFooter from '@/components/ui/SiteFooter'
 import { homeContent } from '@/data/home'
 import { headerContent } from '@/data/layout'
+import { authKeys, fetchSession, signOut } from '@/lib/api/auth'
+import { arrivalToastMessage, type ArrivalOrigin } from '@/logic/auth/arrivalToast/arrivalToast'
+import { composeMemberTitle } from '@/logic/auth/greeting/greeting'
 
-type HomePageProps = {
-  firstName?: string
-  onSignOut?: () => void
+function readArrivalOrigin(state: unknown): ArrivalOrigin | null {
+  if (typeof state !== 'object' || state === null || !('arrival' in state)) return null
+  return state.arrival === 'signup' || state.arrival === 'signin' ? state.arrival : null
 }
 
-export default function HomePage({ firstName, onSignOut }: HomePageProps) {
-  const isSignedIn = firstName !== undefined
-  const titleStart = isSignedIn ? homeContent.member.titleStart : homeContent.visitor.titleStart
-  const titleHighlight = isSignedIn
-    ? homeContent.member.titleHighlight(firstName)
-    : homeContent.visitor.titleHighlight
-  const subtitle = isSignedIn ? homeContent.member.subtitle : homeContent.visitor.subtitle
+export default function HomePage() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+  const sessionQuery = useQuery({ queryKey: authKeys.session, queryFn: fetchSession })
+  const user = sessionQuery.data?.user
+  const arrivalOrigin = readArrivalOrigin(location.state)
+
+  const signOutMutation = useMutation({
+    mutationFn: signOut,
+    onSuccess: () => queryClient.setQueryData(authKeys.session, null),
+  })
+
+  // RM24 : l'origine est effacée de l'historique dès le toast affiché, pour qu'un
+  // rechargement ou un retour arrière ne le rejoue pas.
+  useEffect(() => {
+    if (!user || !arrivalOrigin) return
+    const message = arrivalToastMessage(arrivalOrigin, user.name)
+    if (message) toast.success(message, { id: 'arrival' })
+    navigate('.', { replace: true, state: null })
+  }, [user, arrivalOrigin, navigate])
+
+  if (sessionQuery.isPending) return null
+
+  const memberTitle = user ? composeMemberTitle(user) : null
+  const titleStart = memberTitle ? memberTitle.start : homeContent.visitor.titleStart
+  const titleHighlight = memberTitle ? memberTitle.highlight : homeContent.visitor.titleHighlight
+  const subtitle = user ? homeContent.member.subtitle : homeContent.visitor.subtitle
 
   return (
     <div className="flex min-h-svh flex-col items-center">
       <Navbar>
-        {isSignedIn ? (
-          <Button variant="tertiary" type="button" onClick={onSignOut}>
+        {user ? (
+          <Button variant="tertiary" type="button" onClick={() => signOutMutation.mutate()}>
             <LogOutIcon aria-hidden />
             {headerContent.signOut}
           </Button>

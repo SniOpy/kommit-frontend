@@ -1,22 +1,63 @@
-import { Link } from 'react-router'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useForm, useWatch } from 'react-hook-form'
+import { Link, useNavigate } from 'react-router'
+import type { z } from 'zod'
 import AuthCard from '@/components/ui/AuthCard'
-import { Button, buttonVariants } from '@/components/ui/button'
-import SiteFooter from '@/components/ui/SiteFooter'
+import { buttonVariants } from '@/components/ui/button'
 import Navbar from '@/components/ui/Navbar'
+import SiteFooter from '@/components/ui/SiteFooter'
+import SubmitButton from '@/components/ui/SubmitButton'
 import TextField from '@/components/ui/TextField'
 import { signupContent } from '@/data/auth'
 import { headerContent } from '@/data/layout'
+import { authKeys, signUp } from '@/lib/api/auth'
+import { ApiRequestError } from '@/lib/api/client'
+import type { ArrivalOrigin } from '@/logic/auth/arrivalToast/arrivalToast'
+import { placeApiError } from '@/logic/auth/error/error'
+import { isSignupSubmitDisabled } from '@/logic/auth/submit/submit'
+import { signupSchema, type SignupValues } from '@/logic/auth/validation/validation'
 
-type SignupPageProps = {
-  errors?: {
-    firstName?: string
-    email?: string
-    password?: string
-  }
-  isSubmitDisabled?: boolean
-}
+const emptyValues: SignupValues = { firstName: '', email: '', password: '' }
 
-export default function SignupPage({ errors = {}, isSubmitDisabled = false }: SignupPageProps) {
+export default function SignupPage() {
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+  // RM30 : erreurs affichées à la 1re soumission, puis revérifiées pendant la saisie.
+  const {
+    register,
+    handleSubmit,
+    control,
+    setError,
+    formState: { errors },
+  } = useForm<SignupValues, unknown, z.output<typeof signupSchema>>({
+    defaultValues: emptyValues,
+    resolver: zodResolver(signupSchema),
+    mode: 'onSubmit',
+    reValidateMode: 'onChange',
+  })
+  const values = useWatch({ control }) as SignupValues
+
+  const signupMutation = useMutation({
+    mutationFn: signUp,
+    onSuccess: async () => {
+      await queryClient.refetchQueries({ queryKey: authKeys.session })
+      const arrival: ArrivalOrigin = 'signup'
+      navigate('/', { state: { arrival } })
+    },
+    onError: (error) => {
+      if (!(error instanceof ApiRequestError)) return
+      const placement = placeApiError(error.apiError)
+      setError(placement.target === 'email' ? 'email' : 'root.server', { message: placement.message })
+    },
+  })
+
+  const isPending = signupMutation.isPending
+
+  const onSubmit = handleSubmit((formValues) => {
+    signupMutation.mutate({ name: formValues.firstName, email: formValues.email, password: formValues.password })
+  })
+
   return (
     <div className="flex min-h-svh flex-col items-center">
       <Navbar>
@@ -36,34 +77,42 @@ export default function SignupPage({ errors = {}, isSubmitDisabled = false }: Si
             </>
           }
         >
-          <form noValidate className="flex w-full flex-col gap-8">
+          <form noValidate onSubmit={onSubmit} className="flex w-full flex-col gap-8">
             <TextField
               id="signup-first-name"
-              name="firstName"
               label={signupContent.firstNameLabel}
               autoComplete="given-name"
-              error={errors.firstName}
+              error={errors.firstName?.message}
+              {...register('firstName')}
             />
             <TextField
               id="signup-email"
-              name="email"
               type="email"
               label={signupContent.emailLabel}
               placeholder={signupContent.emailPlaceholder}
               autoComplete="email"
-              error={errors.email}
+              error={errors.email?.message}
+              {...register('email')}
             />
             <TextField
               id="signup-password"
-              name="password"
               type="password"
               label={signupContent.passwordLabel}
               autoComplete="new-password"
-              error={errors.password}
+              error={errors.password?.message}
+              {...register('password')}
             />
-            <Button variant="large" type="submit" disabled={isSubmitDisabled}>
-              {signupContent.submit}
-            </Button>
+            {errors.root?.server && (
+              <p role="alert" className="text-xs text-destructive">
+                {errors.root.server.message}
+              </p>
+            )}
+            <SubmitButton
+              label={signupContent.submit}
+              pendingLabel={signupContent.pendingLabel}
+              isPending={isPending}
+              disabled={isSignupSubmitDisabled(values, isPending)}
+            />
           </form>
         </AuthCard>
       </main>

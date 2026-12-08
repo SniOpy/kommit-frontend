@@ -7,6 +7,7 @@ export type ApiErrorPlacement = {
   message: string
 }
 
-export function placeApiError(_error: ApiError): ApiErrorPlacement {
-  return { target: undefined as never, message: '' }
+export function placeApiError(error: ApiError): ApiErrorPlacement {
+  const target = error.code === 'EMAIL_ALREADY_EXISTS' ? 'email' : 'form'
+  return { target, message: error.message }
 }

@@ -1,18 +1,46 @@
-import { Link } from 'react-router'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useForm, useWatch } from 'react-hook-form'
+import { Link, useNavigate } from 'react-router'
 import AuthCard from '@/components/ui/AuthCard'
-import { Button, buttonVariants } from '@/components/ui/button'
-import SiteFooter from '@/components/ui/SiteFooter'
+import { buttonVariants } from '@/components/ui/button'
 import Navbar from '@/components/ui/Navbar'
+import SiteFooter from '@/components/ui/SiteFooter'
+import SubmitButton from '@/components/ui/SubmitButton'
 import TextField from '@/components/ui/TextField'
 import { signinContent } from '@/data/auth'
 import { headerContent } from '@/data/layout'
+import { authKeys, signIn } from '@/lib/api/auth'
+import { ApiRequestError } from '@/lib/api/client'
+import type { ArrivalOrigin } from '@/logic/auth/arrivalToast/arrivalToast'
+import { placeApiError } from '@/logic/auth/error/error'
+import { isSigninSubmitDisabled } from '@/logic/auth/submit/submit'
+import type { SigninValues } from '@/logic/auth/validation/validation'
 
-type SigninPageProps = {
-  serverError?: string
-  isSubmitDisabled?: boolean
-}
+const emptyValues: SigninValues = { email: '', password: '' }
 
-export default function SigninPage({ serverError, isSubmitDisabled = false }: SigninPageProps) {
+export default function SigninPage() {
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+  const { register, handleSubmit, control } = useForm<SigninValues>({ defaultValues: emptyValues })
+  const values = useWatch({ control }) as SigninValues
+
+  const signinMutation = useMutation({
+    mutationFn: signIn,
+    onSuccess: async () => {
+      await queryClient.refetchQueries({ queryKey: authKeys.session })
+      const arrival: ArrivalOrigin = 'signin'
+      navigate('/', { state: { arrival } })
+    },
+  })
+
+  const serverError =
+    signinMutation.error instanceof ApiRequestError ? placeApiError(signinMutation.error.apiError).message : undefined
+  const isPending = signinMutation.isPending
+
+  const onSubmit = handleSubmit((formValues) => {
+    signinMutation.mutate({ email: formValues.email.trim(), password: formValues.password })
+  })
+
   return (
     <div className="flex min-h-svh flex-col items-center">
       <Navbar>
@@ -33,21 +61,21 @@ export default function SigninPage({ serverError, isSubmitDisabled = false }: Si
             </>
           }
         >
-          <form noValidate className="flex w-full flex-col gap-5">
+          <form noValidate onSubmit={onSubmit} className="flex w-full flex-col gap-5">
             <TextField
               id="signin-email"
-              name="email"
               type="email"
               label={signinContent.emailLabel}
               placeholder={signinContent.emailPlaceholder}
               autoComplete="email"
+              {...register('email')}
             />
             <TextField
               id="signin-password"
-              name="password"
               type="password"
               label={signinContent.passwordLabel}
               autoComplete="current-password"
+              {...register('password')}
             />
             {/* Espace réservé de la maquette, accueille l'erreur serveur (RM13). */}
             <div className="flex h-[65px] items-center">
@@ -57,9 +85,12 @@ export default function SigninPage({ serverError, isSubmitDisabled = false }: Si
                 </p>
               )}
             </div>
-            <Button variant="large" type="submit" disabled={isSubmitDisabled}>
-              {signinContent.submit}
-            </Button>
+            <SubmitButton
+              label={signinContent.submit}
+              pendingLabel={signinContent.pendingLabel}
+              isPending={isPending}
+              disabled={isSigninSubmitDisabled(values, isPending)}
+            />
           </form>
         </AuthCard>
       </main>

@@ -1,9 +1,13 @@
 import type { SigninValues, SignupValues } from '@/logic/auth/validation/validation'
 
-export function isSigninSubmitDisabled(_values: SigninValues, _isPending: boolean): boolean {
-  return undefined as never
+function isBlank(value: string): boolean {
+  return value.trim() === ''
 }
 
-export function isSignupSubmitDisabled(_values: SignupValues, _isPending: boolean): boolean {
-  return undefined as never
+export function isSigninSubmitDisabled(values: SigninValues, isPending: boolean): boolean {
+  return isPending || isBlank(values.email) || values.password === ''
+}
+
+export function isSignupSubmitDisabled(values: SignupValues, isPending: boolean): boolean {
+  return isPending || isBlank(values.firstName) || isBlank(values.email) || values.password === ''
 }
