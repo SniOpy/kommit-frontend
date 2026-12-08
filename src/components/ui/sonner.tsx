@@ -1,11 +1,14 @@
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 import { CircleCheckIcon, XIcon } from "lucide-react"
 
+const TOAST_OFFSET_TOP_PX = 100
+const TOAST_OFFSET_RIGHT_PX = 24
+
 const Toaster = ({ ...props }: ToasterProps) => {
   return (
     <Sonner
       position="top-right"
-      offset={{ top: 100, right: 24 }}
+      offset={{ top: TOAST_OFFSET_TOP_PX, right: TOAST_OFFSET_RIGHT_PX }}
       closeButton
       icons={{
         success: <CircleCheckIcon className="size-6" />,

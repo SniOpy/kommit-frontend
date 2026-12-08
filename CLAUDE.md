@@ -2,7 +2,7 @@
 
 Frontend de Kommit, une application React + TypeScript construite avec Vite. Il parle au repo `kommit-backend`, qui est indépendant et a sa propre stack.
 
-Stack : React, TypeScript (v6), Tailwind (v4), shadcn/ui (avec Base UI), TanStack Query, React Router, Vite. Gestionnaire de paquets : pnpm. Zod, Vitest, React Testing Library et Playwright sont prévus dans la stack, mais ils ne seront installés qu'au moment où un ticket en aura besoin.
+Stack : React, TypeScript (v6), Tailwind (v4), shadcn/ui (avec Base UI), TanStack Query, React Router, React Hook Form, Zod, Vite. Gestionnaire de paquets : pnpm. Vitest, React Testing Library et Playwright sont prévus dans la stack, mais ils ne seront installés qu'au moment où un ticket en aura besoin.
 
 Les conventions du projet (architecture, nommage, fichiers, UI, tests…) sont dans `.claude/rules/`.
 
