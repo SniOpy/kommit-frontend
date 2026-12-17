@@ -1,0 +1,18 @@
+import type { ReactNode } from 'react'
+import { Link } from 'react-router'
+import Logo from '@/components/ui/Logo'
+
+type NavbarProps = {
+  children: ReactNode
+}
+
+export default function Navbar({ children }: NavbarProps) {
+  return (
+    <header className="flex w-full items-center justify-between gap-4 bg-white/80 px-4 py-5 sm:px-6 backdrop-blur-[6px]">
+      <Link to="/" className="cursor-pointer">
+        <Logo />
+      </Link>
+      <nav className="flex items-center gap-3 sm:gap-6">{children}</nav>
+    </header>
+  )
+}

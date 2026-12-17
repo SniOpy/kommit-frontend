@@ -1,11 +1,22 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import HomePage from '@/components/pages/Home/HomePage'
+import { BrowserRouter, Route, Routes } from 'react-router'
+import HomePage from '@/components/pages/HomePage/HomePage'
+import SigninPage from '@/components/pages/SigninPage/SigninPage'
+import SignupPage from '@/components/pages/SignupPage/SignupPage'
+import { Toaster } from '@/components/ui/sonner'
 import { queryClient } from '@/lib/queryClient'
 
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <HomePage />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/signin" element={<SigninPage />} />
+        </Routes>
+      </BrowserRouter>
+      <Toaster />
     </QueryClientProvider>
   )
 }
