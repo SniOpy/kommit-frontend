@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { signupContent } from '@/data/auth'
-import {
-  validateSignin,
-  validateSignup,
-  type SigninValues,
-  type SignupValues,
-} from '@/logic/auth/validation/validation'
+import { validateSignup, type SignupValues } from '@/logic/auth/validation/validation'
 
 const validSignupValues: SignupValues = {
   firstName: 'Marc',
@@ -120,19 +115,5 @@ describe('validateSignup — RM10, RM11, RM20 critères de validation au signup'
       email: signupContent.emailInvalid,
       password: signupContent.passwordTooShort,
     })
-  })
-})
-
-describe('validateSignin — RM20 aucun contrôle de format au signin', () => {
-  it('ne renvoie aucune erreur pour un email mal formé', () => {
-    const valuesWithMalformedEmail: SigninValues = { email: 'marc', password: 'motdepasse' }
-
-    expect(validateSignin(valuesWithMalformedEmail)).toEqual({})
-  })
-
-  it('ne renvoie aucune erreur pour un mot de passe de moins de 8 caractères', () => {
-    const valuesWithShortPassword: SigninValues = { email: 'marc@kommit.dev', password: 'abc' }
-
-    expect(validateSignin(valuesWithShortPassword)).toEqual({})
   })
 })

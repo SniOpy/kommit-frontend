@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 import { Button, buttonVariants } from '@/components/ui/button'
 import Navbar from '@/components/ui/Navbar'
 import SiteFooter from '@/components/ui/SiteFooter'
+import { apiErrorContent } from '@/data/apiError'
 import { homeContent } from '@/data/home'
 import { headerContent } from '@/data/layout'
 import { authKeys, fetchSession, signOut } from '@/lib/api/auth'
@@ -21,13 +22,14 @@ export default function HomePage() {
   const location = useLocation()
   const navigate = useNavigate()
   const queryClient = useQueryClient()
-  const sessionQuery = useQuery({ queryKey: authKeys.session, queryFn: fetchSession })
+  const sessionQuery = useQuery({ queryKey: authKeys.session, queryFn: fetchSession, retry: false })
   const user = sessionQuery.data?.user
   const arrivalOrigin = readArrivalOrigin(location.state)
 
   const signOutMutation = useMutation({
     mutationFn: signOut,
     onSuccess: () => queryClient.setQueryData(authKeys.session, null),
+    onError: () => toast.error(apiErrorContent.signOutFailed),
   })
 
   // RM24 : l'origine est effacée de l'historique dès le toast affiché, pour qu'un

@@ -18,8 +18,6 @@ export type SignupValues = z.input<typeof signupSchema>
 
 export type SignupErrors = Partial<Record<keyof SignupValues, string>>
 
-export type SigninErrors = Record<string, never>
-
 export function validateSignup(values: SignupValues): SignupErrors {
   const result = signupSchema.safeParse(values)
   if (result.success) return {}
@@ -30,9 +28,4 @@ export function validateSignup(values: SignupValues): SignupErrors {
     errors[field] ??= issue.message
   }
   return errors
-}
-
-// RM20 : aucun contrôle de format au signin, seul le bouton grisé bloque (RM32).
-export function validateSignin(_values: SigninValues): SigninErrors {
-  return {}
 }

@@ -1,7 +1,6 @@
-import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useRef } from 'react'
-import { useForm, useWatch } from 'react-hook-form'
+import { useForm, useWatch, type FieldErrors, type Resolver } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 import type { z } from 'zod'
 import AuthCard from '@/components/ui/AuthCard'
@@ -17,9 +16,21 @@ import { ApiRequestError } from '@/lib/api/client'
 import type { ArrivalOrigin } from '@/logic/auth/arrivalToast/arrivalToast'
 import { placeApiError } from '@/logic/auth/error/error'
 import { isSignupSubmitDisabled } from '@/logic/auth/submit/submit'
-import { signupSchema, type SignupValues } from '@/logic/auth/validation/validation'
+import { signupSchema, validateSignup, type SignupValues } from '@/logic/auth/validation/validation'
 
 const emptyValues: SignupValues = { firstName: '', email: '', password: '' }
+
+type SignupSubmitValues = z.output<typeof signupSchema>
+
+const signupResolver: Resolver<SignupValues, unknown, SignupSubmitValues> = async (values) => {
+  const messages = validateSignup(values)
+  const fields = Object.keys(messages) as (keyof SignupValues)[]
+  if (fields.length === 0) return { values: signupSchema.parse(values), errors: {} }
+
+  const errors: FieldErrors<SignupValues> = {}
+  for (const field of fields) errors[field] = { type: 'validate', message: messages[field] }
+  return { values: {}, errors }
+}
 
 export default function SignupPage() {
   const navigate = useNavigate()
@@ -31,9 +42,9 @@ export default function SignupPage() {
     control,
     setError,
     formState: { errors },
-  } = useForm<SignupValues, unknown, z.output<typeof signupSchema>>({
+  } = useForm<SignupValues, unknown, SignupSubmitValues>({
     defaultValues: emptyValues,
-    resolver: zodResolver(signupSchema),
+    resolver: signupResolver,
     mode: 'onSubmit',
     reValidateMode: 'onChange',
   })
