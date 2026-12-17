@@ -5,17 +5,11 @@ import type { SigninValues, SignupValues } from '@/logic/auth/validation/validat
 const isIdle = false
 const isPending = true
 
-describe('isSigninSubmitDisabled — RM32 bouton « Me connecter » grisé si un champ est vide', () => {
+describe('isSigninSubmitDisabled — RM32 bouton « Me connecter » grisé si le mot de passe est vide', () => {
   it('est désactivé quand les 2 champs sont vides', () => {
     const emptyValues: SigninValues = { email: '', password: '' }
 
     expect(isSigninSubmitDisabled(emptyValues, isIdle)).toBe(true)
-  })
-
-  it('est désactivé quand seul l’email est vide', () => {
-    const valuesWithoutEmail: SigninValues = { email: '', password: 'motdepasse' }
-
-    expect(isSigninSubmitDisabled(valuesWithoutEmail, isIdle)).toBe(true)
   })
 
   it('est désactivé quand seul le mot de passe est vide', () => {
@@ -24,10 +18,16 @@ describe('isSigninSubmitDisabled — RM32 bouton « Me connecter » grisé si un
     expect(isSigninSubmitDisabled(valuesWithoutPassword, isIdle)).toBe(true)
   })
 
-  it('est désactivé quand l’email ne contient que des espaces', () => {
+  it('est actif quand seul l’email est vide, le backend répond alors INVALID_EMAIL', () => {
+    const valuesWithoutEmail: SigninValues = { email: '', password: 'motdepasse' }
+
+    expect(isSigninSubmitDisabled(valuesWithoutEmail, isIdle)).toBe(false)
+  })
+
+  it('est actif quand l’email ne contient que des espaces', () => {
     const valuesWithBlankEmail: SigninValues = { email: '   ', password: 'motdepasse' }
 
-    expect(isSigninSubmitDisabled(valuesWithBlankEmail, isIdle)).toBe(true)
+    expect(isSigninSubmitDisabled(valuesWithBlankEmail, isIdle)).toBe(false)
   })
 
   it('est actif quand le mot de passe ne contient que des espaces (pris tel quel)', () => {

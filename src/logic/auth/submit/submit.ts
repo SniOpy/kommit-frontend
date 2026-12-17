@@ -5,7 +5,7 @@ function isBlank(value: string): boolean {
 }
 
 export function isSigninSubmitDisabled(values: SigninValues, isPending: boolean): boolean {
-  return isPending || isBlank(values.email) || values.password === ''
+  return isPending || values.password === ''
 }
 
 export function isSignupSubmitDisabled(values: SignupValues, isPending: boolean): boolean {

@@ -123,7 +123,7 @@ Attendu : l'URL devient /signin, le titre « Se connecter » s'affiche avec les 
 
 | RM | Inventaire | Ce qu'on vérifie | Scénario |
 |---|---|---|---|
-| RM32 | 🟢 | Bouton « Me connecter » désactivé tant qu'un champ est vide | aucun smoke, couvert en unitaire |
+| RM32 | 🟢 | Bouton « Me connecter » désactivé tant que le mot de passe est vide | aucun smoke, couvert en unitaire |
 | RM33 | 🟢 | Bouton « Créer un compte » désactivé tant qu'un champ requis est vide, prénom en espaces = vide | aucun smoke, couvert en unitaire |
 | RM10, RM11, RM20 | 🟢 | Critères de validation signup, aucun format au signin | aucun smoke, couvert en unitaire |
 | RM30 | 🟢 → smoke (décision utilisateur, inventaire à mettre à jour) | Erreurs de format affichées après la 1re soumission, puis mises à jour à la saisie | SM-20 |

@@ -38,8 +38,10 @@ export default function SigninPage() {
     },
   })
 
-  const serverError =
-    signinMutation.error instanceof ApiRequestError ? placeApiError(signinMutation.error.apiError).message : undefined
+  const placedError =
+    signinMutation.error instanceof ApiRequestError ? placeApiError(signinMutation.error.apiError) : undefined
+  const emailError = placedError?.target === 'email' ? placedError.message : undefined
+  const serverError = placedError?.target === 'form' ? placedError.message : undefined
   const isPending = signinMutation.isPending
 
   const onSubmit = handleSubmit((formValues) => {
@@ -75,6 +77,7 @@ export default function SigninPage() {
               label={signinContent.emailLabel}
               placeholder={signinContent.emailPlaceholder}
               autoComplete="email"
+              error={emailError}
               {...register('email')}
             />
             <TextField

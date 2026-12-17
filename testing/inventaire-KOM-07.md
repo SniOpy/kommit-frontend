@@ -23,7 +23,7 @@ Paquets et ordre repris du ticket.
 
 | RM | Ce qu'on vérifie | Testable unitaire ? | Pourquoi | Comment |
 |---|---|---|---|---|
-| RM32 | Le bouton « Me connecter » est désactivé tant qu'un des 2 champs est vide | 🟢 | Décision d'état calculable depuis les valeurs des champs. Qu'un bouton désactivé n'envoie pas de requête relève du navigateur, couvert par le smoke de RM16 | Unitaire, test-first |
+| RM32 | Le bouton « Me connecter » est désactivé tant que le mot de passe est vide (un email vide part au backend, qui répond INVALID_EMAIL, affiché sous le champ) | 🟢 | Décision d'état calculable depuis les valeurs des champs. Qu'un bouton désactivé n'envoie pas de requête relève du navigateur, couvert par le smoke de RM16 | Unitaire, test-first |
 | RM33 | Le bouton « Créer un compte » est désactivé tant que prénom, email ou mot de passe est vide ; un prénom fait d'espaces compte comme vide | 🟢 | Décision d'état + trim, pur calcul sur les valeurs des champs | Unitaire, test-first |
 | RM10, RM11, RM20 | Au signup : prénom trimé non vide, email bien formé, mot de passe ≥ 8 caractères. Au signin : aucun contrôle de format | 🟢 | Validation client, à nous. Les cas signin (aucune erreur de format renvoyée) se testent aussi en unitaire | Unitaire, test-first |
 | RM30 | Au signup, les erreurs de format n'apparaissent qu'après la 1re soumission, puis se mettent à jour à chaque saisie | 🔴 | Le moment d'affichage des erreurs est assuré par react-hook-form (`mode: 'onSubmit'` + `reValidateMode: 'onChange'`), pas par du code à nous. Tester ce réglage en unitaire reviendrait à tester la librairie | Manuel (smoke navigateur) |

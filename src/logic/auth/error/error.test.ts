@@ -9,6 +9,12 @@ describe('placeApiError — RM9, RM13 erreur métier, message du serveur', () =>
     expect(placeApiError(emailTakenError).target).toBe('email')
   })
 
+  it('place INVALID_EMAIL sous le champ Email', () => {
+    const invalidEmailError: ApiError = { code: 'INVALID_EMAIL', message: "L'adresse email n'est pas valide." }
+
+    expect(placeApiError(invalidEmailError).target).toBe('email')
+  })
+
   it('place INVALID_CREDENTIALS dans la zone générale du formulaire', () => {
     const badCredentialsError: ApiError = { code: 'INVALID_CREDENTIALS', message: 'Email ou mot de passe incorrect' }
 
