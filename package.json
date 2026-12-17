@@ -10,7 +10,10 @@
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "test": "vitest",
-    "test:run": "vitest run"
+    "test:run": "vitest run",
+    "test:e2e": "playwright test --project=deterministic",
+    "test:e2e:headed": "HEADED=1 playwright test --project=deterministic",
+    "test:e2e:nondet": "playwright test --project=nondet --workers=1"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -31,6 +34,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^24.19.4",
     "@types/react": "^19.3.3",

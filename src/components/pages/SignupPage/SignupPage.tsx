@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useRef } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 import type { z } from 'zod'
@@ -38,6 +39,7 @@ export default function SignupPage() {
   })
   const values = useWatch({ control }) as SignupValues
 
+  const isSubmittingRef = useRef(false)
   const signupMutation = useMutation({
     mutationFn: signUp,
     onSuccess: async () => {
@@ -46,6 +48,7 @@ export default function SignupPage() {
       navigate('/', { state: { arrival } })
     },
     onError: (error) => {
+      isSubmittingRef.current = false
       if (!(error instanceof ApiRequestError)) return
       const placement = placeApiError(error.apiError)
       setError(placement.target === 'email' ? 'email' : 'root.server', { message: placement.message })
@@ -55,6 +58,8 @@ export default function SignupPage() {
   const isPending = signupMutation.isPending
 
   const onSubmit = handleSubmit((formValues) => {
+    if (isSubmittingRef.current) return
+    isSubmittingRef.current = true
     signupMutation.mutate({ name: formValues.firstName, email: formValues.email, password: formValues.password })
   })
 

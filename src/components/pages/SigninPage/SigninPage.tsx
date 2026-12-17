@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useRef } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { Link, useNavigate } from 'react-router'
 import AuthCard from '@/components/ui/AuthCard'
@@ -24,7 +25,11 @@ export default function SigninPage() {
   const { register, handleSubmit, control } = useForm<SigninValues>({ defaultValues: emptyValues })
   const values = useWatch({ control }) as SigninValues
 
+  const isSubmittingRef = useRef(false)
   const signinMutation = useMutation({
+    onError: () => {
+      isSubmittingRef.current = false
+    },
     mutationFn: signIn,
     onSuccess: async () => {
       await queryClient.refetchQueries({ queryKey: authKeys.session })
@@ -38,6 +43,8 @@ export default function SigninPage() {
   const isPending = signinMutation.isPending
 
   const onSubmit = handleSubmit((formValues) => {
+    if (isSubmittingRef.current) return
+    isSubmittingRef.current = true
     signinMutation.mutate({ email: formValues.email.trim(), password: formValues.password })
   })
 
