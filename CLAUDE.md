@@ -15,6 +15,8 @@ kommit-frontend/
 ├── .claude/
 │   ├── rules/           # conventions du projet
 │   └── skills/          # skills du projet
+├── .github/
+│   └── workflows/ci.yml # CI : lint, build et tests sur chaque PR vers dev
 ├── .vscode/
 ├── src/
 │   ├── main.tsx         # point d'entrée : monte l'app dans le DOM
@@ -37,6 +39,7 @@ kommit-frontend/
 │   └── types/
 │       └── apiContract.ts # contrat d'API partagé avec le backend
 ├── .gitignore
+├── .nvmrc               # version de Node, en local et en CI
 ├── CLAUDE.md            # ce fichier
 ├── components.json      # config de la CLI shadcn
 ├── index.html
