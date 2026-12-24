@@ -1,7 +1,7 @@
 import { z } from 'zod'
 import { signupContent } from '@/data/auth'
 
-const MIN_PASSWORD_LENGTH = 6
+const MIN_PASSWORD_LENGTH = 8
 
 export const signupSchema = z.object({
   firstName: z.string().trim().min(1, signupContent.firstNameRequired),
