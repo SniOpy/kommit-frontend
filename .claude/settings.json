@@ -1,4 +1,4 @@
-{ 
+{
   "env": {
     "CLAUDE_CODE_ENABLE_TODO_TOOLS": "1"
   },
@@ -9,6 +9,19 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/lint.sh\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/watch-ci.mjs\"",
+            "asyncRewake": true,
+            "timeout": 1500
           }
         ]
       }
