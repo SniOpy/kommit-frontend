@@ -1,6 +1,7 @@
 import type { APIRequestContext, Page } from '@playwright/test'
 
-export const apiUrl = 'http://localhost:3000'
+export const apiUrl = process.env.VITE_API_URL ?? 'http://localhost:3000'
+const frontOrigin = process.env.QA_BASE_URL ?? 'http://localhost:5173'
 export const password = 'motdepasse123'
 
 export function uniqueEmail(prefix: string): string {
@@ -12,7 +13,7 @@ export async function createAccount(request: APIRequestContext, name = 'Marc') {
   const email = uniqueEmail(name.toLowerCase())
   const response = await request.post(`${apiUrl}/api/auth/sign-up/email`, {
     data: { name, email, password },
-    headers: { Origin: 'http://localhost:5173' },
+    headers: { Origin: frontOrigin },
   })
   if (!response.ok()) throw new Error(`Création du compte impossible (HTTP ${response.status()})`)
   return { name, email, password }
