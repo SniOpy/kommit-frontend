@@ -29,3 +29,62 @@ disable-model-invocation: true
 - Les regrouper par la propriété `US`. Signaler les tickets sans `US`, sans les proposer.
 - Demander à l'utilisateur quelle US tester, en listant les tickets de chacune. **1 seule US par session.** Poser la question même s'il n'y en a qu'une.
 - Si aucun ticket `TO TEST` n'a d'`US`, le dire et s'arrêter.
+
+## Rapport QA
+
+Un dossier par session : `qa-reports/<US>-<AAAA-MM-JJ-HHhMM>/`, avec `rapport.md` et les captures dans `captures/`. Créer le rapport au début et le remplir au fil des tests, pour qu'il reste exploitable si la session s'arrête.
+
+- **Chaque test a sa capture**, OK comme KO. Pour les e2e, copier celles de `test-results/` après chaque lancement : le suivant les efface.
+- **Gravité d'un KO**, choisie sans demander (l'utilisateur la corrige à la relecture) :
+  - ⛔ bloquant : une règle métier n'est pas respectée, un parcours est impossible, ou des données sont exposées ou perdues ;
+  - ⚠️ non bloquant : un défaut réel, mais le parcours reste possible ;
+  - 💡 amélioration : rien n'est cassé.
+- Un tableau de gravité sans KO est gardé, avec la mention « Aucun ».
+
+Gabarit de `rapport.md` :
+
+```markdown
+# Rapport QA : <US> (<tickets>)
+
+Début : <date et heure> · Fin : <date et heure>
+
+## Bilan
+
+<verdict : déployable ou non>. Passe 1 : <n> ✅, <n> ❌. Passe 2 : <n> ✅, <n> ❌, ou « non lancée » avec la raison.
+
+## KO par gravité
+
+### ⛔ Bloquant pour le déploiement
+
+| Test | Attendu | Obtenu | Capture |
+| --- | --- | --- | --- |
+
+### ⚠️ Non bloquant pour le déploiement
+
+| Test | Attendu | Obtenu | Capture |
+| --- | --- | --- | --- |
+
+### 💡 Amélioration optionnelle
+
+| Test | Constat | Proposition | Capture |
+| --- | --- | --- | --- |
+
+## Passe 1 : cas simples
+
+| Résultat | Test | Règle métier | Capture |
+| --- | --- | --- | --- |
+
+## Passe 2 : cas tordus
+
+| Résultat | Test | Zone | Capture |
+| --- | --- | --- | --- |
+```
+
+## Suppression des comptes de test
+
+À la toute fin, une fois le rapport écrit, y compris après un arrêt à 20 minutes.
+
+- Tout compte créé pendant le QA a un email en `@test.dev`, sinon il ne sera pas supprimé.
+- `pnpm qa:cleanup <début de session ISO>` liste les comptes `@test.dev` créés depuis le début. La base est partagée avec le local : montrer la liste à l'utilisateur et **attendre sa confirmation**.
+- Après confirmation, `pnpm qa:cleanup <début> --delete <emails confirmés>`.
+- Sans confirmation ou en cas d'échec, noter dans le bilan les comptes restés en base.
