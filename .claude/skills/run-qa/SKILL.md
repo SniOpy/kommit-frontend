@@ -17,6 +17,13 @@ disable-model-invocation: true
 
 ---
 
+## Limites
+
+- **20 minutes au maximum**, du lancement de `/run-qa` à l'heure de fin du rapport. Noter l'heure de début en tout premier avec `date -u +%Y-%m-%dT%H:%M:%SZ` (elle sert aussi à la suppression des comptes).
+- Relancer `date` avant chaque lancement d'e2e et chaque cas de la passe 2. **À 18 minutes, ne plus rien lancer** : finir le rapport avec ce qui est testé, et lister dans le bilan ce qui ne l'a pas été.
+- Borner chaque lancement d'e2e au temps restant avant 18 minutes, avec `--global-timeout=<millisecondes>`.
+- **Passe 2 : 15 cas au maximum, au moins 1 par zone de l'app.** Les zones sont les routes déclarées dans `src/App.tsx` : couvrir chacune 1 fois avant d'en approfondir une.
+
 ## 1. Lire les liens
 
 - Lancer `pnpm qa:urls` : il affiche `QA_BASE_URL` (frontend) et `VITE_API_URL` (backend). Ne jamais ouvrir `.env.qa` autrement.
