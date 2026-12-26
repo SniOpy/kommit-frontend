@@ -67,6 +67,14 @@ disable-model-invocation: true
 - Lancer les seuls nouveaux fichiers : `pnpm test:e2e:qa:seq <fichiers> --global-timeout=<ms>`, puis les reporter dans le tableau de la passe 1 comme les autres.
 - Les nouveaux fichiers restent non commités, l'utilisateur les relit.
 
+## 5. Passe 1 : verdict
+
+- **Finir tous les tests de la passe 1** (existants et nouveaux), même après un KO.
+- **Au moins 1 ❌** : **ne pas lancer la passe 2**. Terminer le rapport (bilan « non déployable », passe 2 « non lancée : KO en passe 1 »), puis supprimer les comptes de test.
+- **0 ❌** : la passe 1 est réussie, passer à la passe 2.
+- Dans tous les cas, les résultats de la passe 1 sont dans le rapport avant de continuer.
+- Un test non lancé faute de temps n'est pas un ✅ : avec la limite des 20 minutes, la passe 1 n'est pas réussie et la passe 2 n'est pas lancée.
+
 ## Rapport QA
 
 Un dossier par session : `qa-reports/<US>-<AAAA-MM-JJ-HHhMM>/`, avec `rapport.md` et les captures dans `captures/`. Créer le rapport au début et le remplir au fil des tests, pour qu'il reste exploitable si la session s'arrête.
