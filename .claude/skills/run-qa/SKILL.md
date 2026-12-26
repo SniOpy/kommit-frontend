@@ -75,6 +75,15 @@ disable-model-invocation: true
 - Dans tous les cas, les résultats de la passe 1 sont dans le rapport avant de continuer.
 - Un test non lancé faute de temps n'est pas un ✅ : avec la limite des 20 minutes, la passe 1 n'est pas réussie et la passe 2 n'est pas lancée.
 
+## 6. Passe 2 : explorer les cas tordus
+
+- Seulement si la passe 1 est réussie. Explorer `QA_BASE_URL` avec le **MCP Playwright** (serveur `playwright` de `.mcp.json`). S'il n'est pas disponible, le noter dans le bilan comme raison de la passe non lancée.
+- Chercher ce qu'**aucune règle métier ne prévoit**, sans rejouer les cas de la passe 1. Pistes : saisies extrêmes (très long, emoji, espaces, HTML), double clic et double envoi, bouton retour, rechargement en cours de requête, 2 onglets, URL tapée à la main ou inconnue, petit écran, navigation au clavier.
+- Avant d'explorer, lister les cas prévus avec leur zone, dans les limites ci-dessus, les plus risqués d'abord après 1 cas par zone.
+- Pour chaque cas : le jouer, noter ✅ ou ❌, et prendre la capture avec `browser_take_screenshot` en donnant `filename: "<dossier du rapport>/captures/<cas>.png"`. Regarder aussi `browser_console_messages` et les réponses en erreur de `browser_network_requests`.
+- Sans règle pour trancher, c'est un ❌ quand l'utilisateur est bloqué, induit en erreur, ou perd sa saisie.
+- Les comptes créés pendant l'exploration sont en `@test.dev`.
+
 ## Rapport QA
 
 Un dossier par session : `qa-reports/<US>-<AAAA-MM-JJ-HHhMM>/`, avec `rapport.md` et les captures dans `captures/`. Créer le rapport au début et le remplir au fil des tests, pour qu'il reste exploitable si la session s'arrête.
