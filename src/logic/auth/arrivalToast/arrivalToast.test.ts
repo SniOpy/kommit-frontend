@@ -9,7 +9,7 @@ describe('arrivalToastMessage — RM3, RM4 message du toast d’arrivée selon l
   })
 
   it('après un signin, salue le retour avec le prénom, sans point final', () => {
-    expect(arrivalToastMessage('signin', firstName)).toBe('Content de te revoir, Marc')
+    expect(arrivalToastMessage('signin', firstName)).toBe('Content de te revoir Marc')
   })
 
   it('sans origine connue, ne renvoie aucun message', () => {
