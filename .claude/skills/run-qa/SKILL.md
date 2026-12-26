@@ -31,6 +31,12 @@ disable-model-invocation: true
 - Le hook `guard-e2e.mjs` refuse ces modifications. Ne pas chercher à contourner un refus.
 - Pendant le QA, lancer les e2e avec `pnpm test:e2e:qa:*` seul (sans `;`, `|` ni redirection), lire les tests avec Read et les écrire avec Write : le hook refuse les autres commandes Bash qui touchent `e2e/`.
 
+## Garde-fou : le code de prod
+
+- **Ne jamais modifier le code de prod de l'app** (`src/`, `index.html`, `public/`, config de build), ni celui du backend. Le QA constate et rapporte : un bug va dans le rapport, sans correction, même évidente.
+- Aucun hook ne le bloque, pour que l'utilisateur puisse corriger pendant la session. Un correctif qu'**il demande explicitement** n'est pas visé.
+- **Chaque subagent lancé par le workflow reçoit cette consigne** dans son prompt, et tout agent écrit pour `/run-qa` la porte dans son fichier : « Tu ne modifies jamais le code de prod de l'app : tu constates et tu rapportes. »
+
 ## 1. Lire les liens
 
 - Lancer `pnpm qa:urls` : il affiche `QA_BASE_URL` (frontend) et `VITE_API_URL` (backend). Ne jamais ouvrir `.env.qa` autrement.
