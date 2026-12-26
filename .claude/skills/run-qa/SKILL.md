@@ -57,6 +57,16 @@ disable-model-invocation: true
 - Reporter **chaque test** dans le tableau de la passe 1, ✅ ou ❌, avec sa capture `test-results/<test>/test-finished-1.png` ou `test-failed-1.png`, copiée dans `captures/`.
 - Pour un KO, noter l'erreur affichée par Playwright (attendu, obtenu, code HTTP) sans chercher à la corriger.
 
+## 4. Passe 1 : écrire les e2e manquants
+
+- Lire le contenu des tickets de l'US choisie : leurs règles métier sont la source de vérité, pas le ticket d'US.
+- Pour chaque règle, chercher un test sous `e2e/` qui vérifie **ce qu'elle exige**. Un titre proche ne suffit pas : lire les assertions.
+- Une règle non couverte reçoit un test **si un utilisateur peut la déclencher depuis l'app**. Sinon, la lister dans le bilan comme non testée, avec la raison.
+- Écrire les tests dans un **nouveau fichier** `e2e/qa<Domaine>.test.ts`, 1 test par règle, titre préfixé par `<ticket> <règle>`. Réutiliser `e2e/support/` sans le modifier, avec des comptes en `@test.dev`.
+- L'assertion vient de la règle, **jamais du comportement observé** : un test qui échoue parce que l'app ne respecte pas la règle est un KO. Corriger un nouveau test n'est permis que s'il est faux (libellé, sélecteur), sans affaiblir ce qu'il vérifie.
+- Lancer les seuls nouveaux fichiers : `pnpm test:e2e:qa:seq <fichiers> --global-timeout=<ms>`, puis les reporter dans le tableau de la passe 1 comme les autres.
+- Les nouveaux fichiers restent non commités, l'utilisateur les relit.
+
 ## Rapport QA
 
 Un dossier par session : `qa-reports/<US>-<AAAA-MM-JJ-HHhMM>/`, avec `rapport.md` et les captures dans `captures/`. Créer le rapport au début et le remplir au fil des tests, pour qu'il reste exploitable si la session s'arrête.
