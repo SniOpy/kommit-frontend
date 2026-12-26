@@ -50,6 +50,13 @@ disable-model-invocation: true
 - Demander à l'utilisateur quelle US tester, en listant les tickets de chacune. **1 seule US par session.** Poser la question même s'il n'y en a qu'une.
 - Si aucun ticket `TO TEST` n'a d'`US`, le dire et s'arrêter.
 
+## 3. Passe 1 : rejouer les e2e existants
+
+- Lancer `pnpm test:e2e:qa:seq --global-timeout=<ms>` : tous les tests sous `e2e/`, 1 par 1, sur le frontend déployé en DEV. En parallèle, des tests échouent qui passent 1 par 1.
+- Un code de sortie non nul veut dire qu'il y a des KO : le rapport se remplit quand même.
+- Reporter **chaque test** dans le tableau de la passe 1, ✅ ou ❌, avec sa capture `test-results/<test>/test-finished-1.png` ou `test-failed-1.png`, copiée dans `captures/`.
+- Pour un KO, noter l'erreur affichée par Playwright (attendu, obtenu, code HTTP) sans chercher à la corriger.
+
 ## Rapport QA
 
 Un dossier par session : `qa-reports/<US>-<AAAA-MM-JJ-HHhMM>/`, avec `rapport.md` et les captures dans `captures/`. Créer le rapport au début et le remplir au fil des tests, pour qu'il reste exploitable si la session s'arrête.
