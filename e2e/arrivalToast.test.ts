@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { createAccount, signInThroughUi } from './support/auth'
 
-const toast = 'Content de te revoir, Marc'
+const toast = 'Content de te revoir Marc'
 
 test('SM-15 : pas de toast après un rechargement', async ({ page, request }) => {
   const account = await createAccount(request, 'Marc')

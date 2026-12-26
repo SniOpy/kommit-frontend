@@ -70,5 +70,5 @@ test('SM-14 : toast de retour après un signin', async ({ page, request }) => {
   await page.getByRole('button', { name: 'Me connecter' }).click()
 
   await expect(page).toHaveURL('/')
-  await expect(page.getByText('Content de te revoir, Marc', { exact: true })).toBeVisible()
+  await expect(page.getByText('Content de te revoir Marc', { exact: true })).toBeVisible()
 })

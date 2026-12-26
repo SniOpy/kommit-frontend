@@ -16,7 +16,7 @@ test('SM-18 : déconnexion silencieuse', async ({ page, request }) => {
   await expect(page.getByRole('link', { name: 'Se connecter' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Créer un compte' })).toBeVisible()
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(page.getByText('Content de te revoir, Marc')).toHaveCount(0)
+  await expect(page.getByText('Content de te revoir Marc')).toHaveCount(0)
 
   await page.reload()
 

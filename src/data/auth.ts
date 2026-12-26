@@ -31,5 +31,5 @@ export const authContent = {
 
 export const arrivalToastContent = {
   afterSignup: (firstName: string) => `Bienvenue ${firstName}, ton compte est créé.`,
-  afterSignin: (firstName: string) => `Content de te revoir, ${firstName}`,
+  afterSignin: (firstName: string) => `Content de te revoir ${firstName}`,
 }
