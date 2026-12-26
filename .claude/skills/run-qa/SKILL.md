@@ -84,6 +84,12 @@ disable-model-invocation: true
 - Sans règle pour trancher, c'est un ❌ quand l'utilisateur est bloqué, induit en erreur, ou perd sa saisie.
 - Les comptes créés pendant l'exploration sont en `@test.dev`.
 
+## 7. Passe 2 : verdict
+
+- **Au moins 1 ❌** : **continuer l'exploration** jusqu'au dernier cas prévu, dans les limites ci-dessus. Un KO n'arrête pas la passe.
+- **0 ❌** : la passe 2 est réussie ✅.
+- Dans tous les cas, ses résultats vont dans le rapport : tableau de la passe 2, KO rangés par gravité, bilan. Terminer ensuite par la suppression des comptes de test.
+
 ## Rapport QA
 
 Un dossier par session : `qa-reports/<US>-<AAAA-MM-JJ-HHhMM>/`, avec `rapport.md` et les captures dans `captures/`. Créer le rapport au début et le remplir au fil des tests, pour qu'il reste exploitable si la session s'arrête.
