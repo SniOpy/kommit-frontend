@@ -24,6 +24,13 @@ disable-model-invocation: true
 - Borner chaque lancement d'e2e au temps restant avant 18 minutes, avec `--global-timeout=<millisecondes>`.
 - **Passe 2 : 15 cas au maximum, au moins 1 par zone de l'app.** Les zones sont les routes déclarées dans `src/App.tsx` : couvrir chacune 1 fois avant d'en approfondir une.
 
+## Garde-fou : les tests e2e existants
+
+- **Créer de nouveaux fichiers sous `e2e/` est permis, modifier ou supprimer un fichier existant ne l'est pas.** Ça vaut aussi pour les subagents.
+- Un test existant qui échoue alors que l'app fonctionne (faux négatif) est **signalé dans le rapport**, jamais corrigé : l'utilisateur le corrigera.
+- Le hook `guard-e2e.mjs` refuse ces modifications. Ne pas chercher à contourner un refus.
+- Pendant le QA, lancer les e2e avec `pnpm test:e2e:qa:*` seul (sans `;`, `|` ni redirection), lire les tests avec Read et les écrire avec Write : le hook refuse les autres commandes Bash qui touchent `e2e/`.
+
 ## 1. Lire les liens
 
 - Lancer `pnpm qa:urls` : il affiche `QA_BASE_URL` (frontend) et `VITE_API_URL` (backend). Ne jamais ouvrir `.env.qa` autrement.

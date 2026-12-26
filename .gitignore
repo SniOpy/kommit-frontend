@@ -24,3 +24,6 @@ Thumbs.db
 # Playwright
 test-results/
 playwright-report/
+
+# Garde-fou du QA, réécrit à chaque /run-qa
+.claude/qa-guard.json
