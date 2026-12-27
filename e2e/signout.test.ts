@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { createAccount, signInThroughUi } from './support/auth'
 
 const visitorTitle = 'Prêt(e) pour ton daily standup ?'
-const memberTitle = "Quoi de neuf aujourd'hui, Marc ?"
+const memberTitle = "Qu'as-tu fait de beau aujourd'hui, Marc ?"
 
 test('SM-18 : déconnexion silencieuse', async ({ page, request }) => {
   const account = await createAccount(request, 'Marc')
@@ -16,7 +16,7 @@ test('SM-18 : déconnexion silencieuse', async ({ page, request }) => {
   await expect(page.getByRole('link', { name: 'Se connecter' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Créer un compte' })).toBeVisible()
   await expect(page.getByRole('dialog')).toHaveCount(0)
-  await expect(page.getByText('Content de te revoir, Marc')).toHaveCount(0)
+  await expect(page.getByText('Content de te revoir Marc')).toHaveCount(0)
 
   await page.reload()
 

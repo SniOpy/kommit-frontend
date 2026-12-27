@@ -17,17 +17,17 @@ test("SM-2 : titre personnalisé une fois connecté", async ({ page, request }) 
   await signInThroughUi(page, account.email, account.password)
 
   await expect(page).toHaveURL('/')
-  await expect(page.getByRole('heading', { name: "Quoi de neuf aujourd'hui, Marc ?" })).toBeVisible()
+  await expect(page.getByRole('heading', { name: "Qu'as-tu fait de beau aujourd'hui, Marc ?" })).toBeVisible()
   await expect(page.getByText('Renseigne ton daily du jour ci-dessous.')).toBeVisible()
 })
 
-test('SM-3 : le lien Soufiane ouvre le portfolio dans un nouvel onglet', async ({ page }) => {
+test('SM-3 : le lien ViDev ouvre la chaîne YouTube dans un nouvel onglet', async ({ page }) => {
   await page.goto('/')
 
   const popupPromise = page.waitForEvent('popup')
-  await page.getByRole('link', { name: 'Soufiane' }).click()
+  await page.getByRole('link', { name: 'ViDev' }).click()
   const popup = await popupPromise
 
-  await expect(popup).toHaveURL('https://soufiane.madapes-agency.com/')
+  await expect(popup).toHaveURL(/youtube\.com.*videv9858/)
   await expect(page).toHaveURL('/')
 })

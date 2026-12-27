@@ -6,6 +6,6 @@ export const headerContent = {
 
 export const footerContent = {
   copyright: '© 2026 Kommit. Tous droits réservés - ',
-  authorName: 'Soufiane',
-  authorUrl: 'https://soufiane.madapes-agency.com',
+  authorName: 'ViDev',
+  authorUrl: 'https://www.youtube.com/@videv9858',
 }
