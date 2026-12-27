@@ -18,6 +18,7 @@ kommit-frontend/
 ├── .github/
 │   └── workflows/ci.yml # CI : lint, build et tests sur chaque PR vers dev
 ├── .vscode/
+├── scripts/             # utilitaires du skill run-qa (URL de QA, comptes de test)
 ├── src/
 │   ├── main.tsx         # point d'entrée : monte l'app dans le DOM
 │   ├── App.tsx          # assemblage de l'app : providers et routes
