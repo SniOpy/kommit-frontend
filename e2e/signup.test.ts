@@ -64,7 +64,7 @@ test('SM-11 : signup réussi, retour à l’accueil connecté', async ({ page })
   await page.getByRole('button', { name: 'Créer un compte' }).click()
 
   await expect(page).toHaveURL('/')
-  await expect(page.getByRole('heading', { name: "Quoi de neuf aujourd'hui, Léa ?" })).toBeVisible()
+  await expect(page.getByRole('heading', { name: "Qu'as-tu fait de beau aujourd'hui, Léa ?" })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Se connecter' })).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Créer un compte' })).toHaveCount(0)

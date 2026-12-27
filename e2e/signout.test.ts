@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 import { createAccount, signInThroughUi } from './support/auth'
 
 const visitorTitle = 'Prêt(e) pour ton daily standup ?'
-const memberTitle = "Quoi de neuf aujourd'hui, Marc ?"
+const memberTitle = "Qu'as-tu fait de beau aujourd'hui, Marc ?"
 
 test('SM-18 : déconnexion silencieuse', async ({ page, request }) => {
   const account = await createAccount(request, 'Marc')

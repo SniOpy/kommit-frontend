@@ -5,10 +5,10 @@ import type { SessionUser } from '@/types/apiContract'
 describe('composeMemberTitle — RM2 titre de l’accueil connecté', () => {
   const marc: SessionUser = { id: 'user-1', name: 'Marc', email: 'marc@kommit.dev' }
 
-  it('compose « Quoi de neuf aujourd\'hui, {prénom} ? » avec le name de la session', () => {
+  it('compose « Qu\'as-tu fait de beau aujourd\'hui, {prénom} ? » avec le name de la session', () => {
     const memberTitle = composeMemberTitle(marc)
 
-    expect(`${memberTitle.start}${memberTitle.highlight}`).toBe("Quoi de neuf aujourd'hui, Marc ?")
+    expect(`${memberTitle.start}${memberTitle.highlight}`).toBe("Qu'as-tu fait de beau aujourd'hui, Marc ?")
   })
 
   it('met le prénom et le point d’interrogation dans la partie mise en avant', () => {

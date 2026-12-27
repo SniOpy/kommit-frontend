@@ -17,7 +17,7 @@ test("SM-2 : titre personnalisé une fois connecté", async ({ page, request }) 
   await signInThroughUi(page, account.email, account.password)
 
   await expect(page).toHaveURL('/')
-  await expect(page.getByRole('heading', { name: "Quoi de neuf aujourd'hui, Marc ?" })).toBeVisible()
+  await expect(page.getByRole('heading', { name: "Qu'as-tu fait de beau aujourd'hui, Marc ?" })).toBeVisible()
   await expect(page.getByText('Renseigne ton daily du jour ci-dessous.')).toBeVisible()
 })
 

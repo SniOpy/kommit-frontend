@@ -56,7 +56,7 @@ test('SM-12 : signin réussi, retour à l’accueil connecté', async ({ page, r
   await page.getByRole('button', { name: 'Me connecter' }).click()
 
   await expect(page).toHaveURL('/')
-  await expect(page.getByRole('heading', { name: "Quoi de neuf aujourd'hui, Marc ?" })).toBeVisible()
+  await expect(page.getByRole('heading', { name: "Qu'as-tu fait de beau aujourd'hui, Marc ?" })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Se déconnecter' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Se connecter' })).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Créer un compte' })).toHaveCount(0)
@@ -70,5 +70,5 @@ test('SM-14 : toast de retour après un signin', async ({ page, request }) => {
   await page.getByRole('button', { name: 'Me connecter' }).click()
 
   await expect(page).toHaveURL('/')
-  await expect(page.getByText('Content de te revoir Marc', { exact: true })).toBeVisible()
+  await expect(page.getByText('Content de te revoir Marc.', { exact: true })).toBeVisible()
 })
