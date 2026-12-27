@@ -8,11 +8,11 @@ type NavbarProps = {
 
 export default function Navbar({ children }: NavbarProps) {
   return (
-    <header className="flex w-full items-center justify-between gap-4 bg-white/80 px-4 py-5 sm:px-6 backdrop-blur-[6px]">
+    <header className="flex w-full items-center justify-between gap-2 bg-white/80 px-3 py-5 sm:gap-4 sm:px-6 backdrop-blur-[6px]">
       <Link to="/" className="cursor-pointer">
         <Logo />
       </Link>
-      <nav className="flex items-center gap-3 sm:gap-6">{children}</nav>
+      <nav className="flex items-center gap-2 sm:gap-6">{children}</nav>
     </header>
   )
 }
