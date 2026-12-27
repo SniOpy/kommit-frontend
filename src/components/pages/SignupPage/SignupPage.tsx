@@ -1,7 +1,7 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRef } from 'react'
 import { useForm, useWatch, type FieldErrors, type Resolver } from 'react-hook-form'
-import { Link, useNavigate } from 'react-router'
+import { Link, Navigate, useNavigate } from 'react-router'
 import type { z } from 'zod'
 import AuthCard from '@/components/ui/AuthCard'
 import { buttonVariants } from '@/components/ui/button'
@@ -11,7 +11,7 @@ import SubmitButton from '@/components/ui/SubmitButton'
 import TextField from '@/components/ui/TextField'
 import { signupContent } from '@/data/auth'
 import { headerContent } from '@/data/layout'
-import { authKeys, signUp } from '@/lib/api/auth'
+import { authKeys, fetchSession, signUp } from '@/lib/api/auth'
 import { ApiRequestError } from '@/lib/api/client'
 import type { ArrivalOrigin } from '@/logic/auth/arrivalToast/arrivalToast'
 import { placeApiError } from '@/logic/auth/error/error'
@@ -35,6 +35,7 @@ const signupResolver: Resolver<SignupValues, unknown, SignupSubmitValues> = asyn
 export default function SignupPage() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
+  const sessionQuery = useQuery({ queryKey: authKeys.session, queryFn: fetchSession, retry: false })
   // RM30 : erreurs affichées à la 1re soumission, puis revérifiées pendant la saisie.
   const {
     register,
@@ -73,6 +74,9 @@ export default function SignupPage() {
     isSubmittingRef.current = true
     signupMutation.mutate({ name: formValues.firstName, email: formValues.email, password: formValues.password })
   })
+
+  // Seulement avant tout envoi : après un succès, c'est onSuccess qui navigue, avec le toast.
+  if (sessionQuery.data?.user && signupMutation.isIdle) return <Navigate to="/" replace />
 
   return (
     <div className="flex min-h-svh flex-col items-center">

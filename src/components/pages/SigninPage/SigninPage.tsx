@@ -1,7 +1,7 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useRef } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
-import { Link, useNavigate } from 'react-router'
+import { Link, Navigate, useNavigate } from 'react-router'
 import AuthCard from '@/components/ui/AuthCard'
 import { buttonVariants } from '@/components/ui/button'
 import Navbar from '@/components/ui/Navbar'
@@ -10,7 +10,7 @@ import SubmitButton from '@/components/ui/SubmitButton'
 import TextField from '@/components/ui/TextField'
 import { signinContent } from '@/data/auth'
 import { headerContent } from '@/data/layout'
-import { authKeys, signIn } from '@/lib/api/auth'
+import { authKeys, fetchSession, signIn } from '@/lib/api/auth'
 import { ApiRequestError } from '@/lib/api/client'
 import type { ArrivalOrigin } from '@/logic/auth/arrivalToast/arrivalToast'
 import { placeApiError } from '@/logic/auth/error/error'
@@ -22,6 +22,7 @@ const emptyValues: SigninValues = { email: '', password: '' }
 export default function SigninPage() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
+  const sessionQuery = useQuery({ queryKey: authKeys.session, queryFn: fetchSession, retry: false })
   const { register, handleSubmit, control } = useForm<SigninValues>({ defaultValues: emptyValues })
   const values = useWatch({ control }) as SigninValues
 
@@ -49,6 +50,9 @@ export default function SigninPage() {
     isSubmittingRef.current = true
     signinMutation.mutate({ email: formValues.email.trim(), password: formValues.password })
   })
+
+  // Seulement avant tout envoi : après un succès, c'est onSuccess qui navigue, avec le toast.
+  if (sessionQuery.data?.user && signinMutation.isIdle) return <Navigate to="/" replace />
 
   return (
     <div className="flex min-h-svh flex-col items-center">
