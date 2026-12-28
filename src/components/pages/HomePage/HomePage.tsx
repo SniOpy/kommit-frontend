@@ -68,6 +68,11 @@ export default function HomePage() {
         )}
       </Navbar>
       <main className="flex w-full flex-col items-center px-6 py-8 text-center">
+        {sessionQuery.isLoadingError && (
+          <p role="alert" className="text-sm text-destructive">
+            {sessionQuery.error.message}
+          </p>
+        )}
         <div className="flex max-w-full flex-col items-center gap-3 py-7">
           <h1 className="max-w-full wrap-anywhere text-[32px] leading-[1.2] font-bold sm:text-5xl sm:leading-[57.6px]">
             {titleStart}
