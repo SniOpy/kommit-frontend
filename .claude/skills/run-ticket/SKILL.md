@@ -9,7 +9,7 @@ description: Déroule seul tout le workflow d'un ticket frontend, de l'intégrat
 
 ## Sortie
 
-- L'**URL de la PR** ouverte vers `dev`.
+- L'**URL de la PR** ouverte vers `dev`, sauf si un test unitaire reste rouge (étape 7).
 - Un **compte rendu** affiché dans la conversation : l'heure de fin de chaque étape, les décisions prises seul, les tests jugés faux, les e2e en échec, les défauts de review restants.
 
 Le skill ne merge jamais et ne touche pas au ticket Notion.
@@ -32,7 +32,7 @@ Lancer `date` au début, puis à la fin de chaque étape.
 4. **Écrire les tests.** Lancer `/write-tests`. Commiter les tests et les smokes.
 5. **Écrire le code.** Lancer `/write-code` jusqu'à ce que la suite soit verte. Puis lancer `e2e-test-writer` et `pnpm test:e2e` (accord 5). Commiter.
 6. **Faire la review.** Lancer `/review-code`. S'il y a un défaut ⛔ : le corriger avec `/write-code`, commiter, relancer `/review-code`. 2 allers-retours au maximum. Les défauts restants vont dans le compte rendu.
-7. **Ouvrir la PR.** Lancer `/open-pr`.
+7. **Ouvrir la PR.** Lancer `/open-pr`. Si son verrou refuse à cause d'un test jugé faux (accord 4), ne pas le contourner : rien n'est poussé, les commits restent sur la branche locale, et on passe à l'étape 8.
 8. **Afficher le compte rendu** décrit dans la Sortie.
 
 ## Accords donnés d'avance
@@ -40,7 +40,7 @@ Lancer `date` au début, puis à la fin de chaque étape.
 1. **La source de la maquette** : prendre le lien Figma du ticket, sans demander d'autre source.
 2. **Le plan d'intégration de `/write-ui`** : l'accord est donné. Trancher chaque point d'arbitrage avec l'option recommandée, écrire le plan et les choix dans la conversation, puis implémenter.
 3. **Décision structurante** (nouvelle dépendance, nouveau dossier de premier niveau, fichier hors des couches) : l'accord est donné. L'exécuter, sans passer en mode plan.
-4. **Un test qui semble faux** : ne pas le modifier, le noter dans le compte rendu et continuer.
+4. **Un test qui semble faux** : ne pas le modifier, le noter dans le compte rendu et continuer. Si c'est un test unitaire, l'étape 5 se termine quand il est le seul encore rouge, et la PR ne s'ouvre pas (étape 7) : le compte rendu donne le nom du test, sa sortie et la raison.
 5. **Les e2e** : l'accord est donné de lancer `e2e-test-writer` dès que le code est vert, puis `pnpm test:e2e`. Le backend tourne déjà sur `http://localhost:3000` : ne pas le lancer. Un e2e en échec se corrige dans le code, jamais dans le test. Ceux qui échouent encore vont dans le compte rendu.
 6. **Les commits** : l'accord est donné de commiter sur la branche du ticket, à la fin de chaque étape, en Conventional Commits. Jamais sur `dev`. Sans ces commits, `/open-pr` s'arrête pour demander.
 7. **Toute autre question** : trancher avec l'option la plus proche du ticket, de la maquette, du contrat d'API et des rules, noter la décision et sa raison dans le compte rendu, puis continuer.
